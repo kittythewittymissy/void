@@ -6,13 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Favicon -->
-  <link rel="icon" href="../favicon/favicon.ico">
+  <link rel="icon" href="../../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
   <link rel="manifest" href="favicon/site.webmanifest">
   
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100&family=Raleway+Dots&family=Codystar:wght@300;400;500" rel="stylesheet">
+
+  <!-- Global CSS -->
   <link rel="stylesheet" href="../style.css">
 
   <style>
@@ -25,6 +28,7 @@
     /* CONTENT WRAPPING */
     .page-content { position: relative; }
 
+    /* TITLE */
     .work-title { padding: 2rem 5rem; }
 
     .work-title h1 {
@@ -42,7 +46,7 @@
       animation-delay: 0.3s;
     }
 
-   @keyframes neonSign-Gold {
+    @keyframes neonSign-Gold {
       0%   { opacity: 0; color: #222; text-shadow: none; }
       8%   { opacity: 1; color: var(--gold-core); text-shadow: 0 0 3px var(--gold-core); }
       16%  { opacity: 0; color: #222; text-shadow: none; }
@@ -54,18 +58,20 @@
       92%  { opacity: 1; color: var(--gold-core); text-shadow: 0 0 4px var(--gold-core), 0 0 12px rgba(255,214,98,0.7); }
       100% { opacity: 1; color: var(--gold-core); text-shadow: 0 0 2px var(--gold-core), 0 0 6px var(--gold-core), 0 0 12px rgba(255,214,98,0.8), 0 0 16px rgba(255,214,98,0.6); }
     }
-    
+
+    /* VIDEO */
     .video-section {
       width: 100%;
       display: flex;
       justify-content: center;
+      margin-top: 0.5rem;
       position: relative;
+      z-index: 5;
     }
 
     .main-video {
-      width: 28%;
-      max-width: 420px;
-      min-width: 300px; 
+      width: 60%;
+      max-width: 900px;
       border-radius: 12px;
       box-shadow:
         0 0 12px rgba(255,255,255,0.15),
@@ -73,67 +79,6 @@
       opacity: 0;
       animation: bodyFade var(--anim-speed-body) ease forwards;
       animation-delay: calc(var(--anim-speed-title) + 1s);
-      position: relative;
-    }
-
-    .main-video::before {
-      content: "";
-      position: absolute;
-      inset: -20%;
-      z-index: -1;
-    
-      background: radial-gradient(circle at center,
-                                  rgba(255,214,98,0.25) 0%,
-                                  rgba(255,214,98,0.12) 30%,
-                                  rgba(255,214,98,0.05) 55%,
-                                  transparent 75% );
-    
-      filter: blur(40px);
-      opacity: 0;
-      animation: glowFade var(--anim-speed-body) ease forwards;
-      animation-delay: calc(var(--anim-speed-title) + 1.2s);
-    }
-
-    @keyframes glowFade {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .ig-fake-video {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .instagram-media {
-      width: 100% !important;
-      max-width: 900px !important;
-      border-radius: 12px !important;
-      overflow: hidden !important;
-      background: transparent !important;
-      box-shadow:
-        0 0 12px rgba(255,255,255,0.15),
-        0 0 24px rgba(255,214,98,0.2) !important;
-    }
-
-    .instagram-media > div {
-      padding: 0 !important;
-    }
-
-    /* OVERLAY */
-    .video-overlay {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      z-index: 10;
     }
 
     @keyframes bodyFade {
@@ -141,18 +86,16 @@
       to { opacity: 1; }
     }
 
+    /* MOBILE RESPONSIVE */
     @media(max-width:768px) {
       .main-video { width: 90%; }
       .work-title { padding: 4rem 1.5rem 2rem; }
       .work-title h1 { font-size: 2.8rem; }
-      .spotify-popup {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 70%;
-        max-width: 420px;
+      .spotify-popup { top: 50%; left: calc(50% - 3.5px); transform: translate(-50%, -50%); 
+                       width: 70%; max-width: 420px; min-width: 300px; bottom: auto; }
+      .spotify-popup iframe { width: 100%; height: 352px; border-radius: 12px; }
       }
-    }
+    
   </style>
 </head>
 
@@ -172,6 +115,7 @@
 <!-- PAGE -->
 <div class="page-content spotlight-delayed">
 
+  <!-- BACK BUTTON -->
   <a href="../index.html" class="back-button">
     <span class="back-text">Back to</span>
     <span class="kitty-text">Kitty</span>
@@ -179,25 +123,18 @@
 
   <div class="main-row">
     <div class="work-title">
-      <h1>Goodbye, Henry.</h1>
+      <h1>Dấu hiệu.</h1>
     </div>
 
     <div class="work-content">
+
+      <!-- VIDEO -->
       <div class="video-section">
-        <div class="main-video ig-fake-video">
-
-          <!-- Overlay -->
-          <div class="video-overlay" id="videoOverlay"></div>
-
-          <!-- Instagram -->
-          <blockquote 
-            class="instagram-media"
-            data-instgrm-permalink="https://www.instagram.com/reel/DgKFcnxpHJ1/"
-            data-instgrm-version="14">
-          </blockquote>
-
-        </div>
+        <video class="main-video" controls playsinline>
+          <source src="dau-hieu.mp4" type="video/mp4">
+        </video>
       </div>
+
     </div>
   </div>
 
@@ -208,17 +145,19 @@
     </svg>
   </div>
 
-  <!-- SPOTIFY -->
+  <!-- SPOTIFY POPUP -->
   <div class="spotify-popup" id="spotifyPopup">
     <span class="close-btn" id="closePopup">&times;</span>
-
-    <iframe data-testid="embed-iframe" 
-            style="border-radius:12px" 
-            src="https://open.spotify.com/embed/track/0UxmipSk5bYuvrqHDiCRYO?utm_source=generator&si=989ea348a1304a46" 
-            width="100%" height="352" frameBorder="0" 
-            allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-            loading="lazy">
+    <iframe 
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/0UxmipSk5bYuvrqHDiCRYO?utm_source=generator&theme=8ef3cd1d93bd4966"
+      width="100%"
+      height="352"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
     </iframe>
+
   </div>
 
   </div>
@@ -227,8 +166,9 @@
     const audioBtn = document.getElementById('audioBtn');
     const popup = document.getElementById('spotifyPopup');
     const closeBtn = document.getElementById('closePopup');
-    const overlay = document.getElementById('videoOverlay');
+    const video = document.querySelector('.main-video');
 
+    // Popup controls
     audioBtn.addEventListener('click', () => {
       popup.style.display = 'block';
     });
@@ -241,13 +181,14 @@
       if (e.target === popup) popup.style.display = 'none';
     });
 
-    // Overlay click → reveal Instagram player
-    overlay.addEventListener('click', () => {
-      overlay.style.display = 'none';
-    });
+    // Sync video play with title animation
+    const delay = (
+      parseFloat(getComputedStyle(document.documentElement)
+        .getPropertyValue('--anim-speed-title')) + 1
+    ) * 1000;
+
   </script>
 
-  <script async src="//www.instagram.com/embed.js"></script>
-
 </body>
+
 </html>
